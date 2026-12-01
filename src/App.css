@@ -400,38 +400,54 @@ footer ul li a{
 
 @media(max-width:600px){
 
-    header #menu-icon{
-        display: block;
-    }
-    nav-links{
-    position: absolute;
-    top: 100%;
-    left: 0;
-    margin-top: 1rem;
-    width: 100%;
-    padding: 1rem;
-    display: none;
-    flex-direction: column;
-    gap: 0;
-    text-align: center;
-    background: rgba(0,0,0,0.9);
-    border-radius: 2rem;
-    }
-    .nav-links li{
-    margin-top: 0;
-    padding: 0.8rem;
-    }
-.nav-links.active{
-    display: flex;
-}
     header{
         width: calc(100% - 2rem);
         padding: 0.8rem 1.5rem;
         gap: 0;
         justify-content: space-between;
     }
+    header > a:last-child{
+        display: none;
+    }
     header .logo{
         font-size: 1.3rem;
+    }
+
+    /* hamburger on the right */
+    header #menu-icon{
+        display: block;
+        margin-left: auto;
+        cursor: pointer;
+    }
+
+    /* dropdown menu, hidden until clicked */
+    .nav-links{
+        position: absolute;
+        top: 100%;
+        left: 0;
+        margin-top: 1rem;
+        width: 100%;
+        padding: 1rem;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        text-align: center;
+        background: rgba(0,0,0,0.9);
+        border-radius: 2rem;
+    }
+    .nav-links.active{
+        display: flex;
+    }
+    .nav-links li{
+        margin: 0;
+        padding: 0.8rem;
+        width: 100%;
+        text-align: center;
+    }
+    .nav-links li a::before{
+        display: none;
     }
 
     .about-container img{
@@ -441,7 +457,6 @@ footer ul li a{
         gap: 1rem;
     }
 
-    /* new mobile fixes */
     section{
         padding: 6rem 5%;
     }

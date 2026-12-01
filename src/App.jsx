@@ -4,6 +4,37 @@ import './App.css';
 function App() {
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [status, setStatus] = useState('');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setStatus('Sending...');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: '7085e011-3f2c-4720-b4c3-9f02a89e13de',
+          subject: 'New message from my portfolio',
+          email,
+          message,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setEmail('');
+        setMessage('');
+        window.location.href = '/submit.html';
+      } else {
+        setStatus('Something went wrong. Try again.');
+      }
+    } catch {
+      setStatus('Something went wrong. Try again.');
+    }
+  };
+
   return (
     <>
       {/* HEADER SECTION */}
@@ -42,7 +73,9 @@ function App() {
             </div>
 
             <div className="btn-group">
+              <a href="https://www.instagram.com/piyetro._" target="blank" rel="noreferrer">
               <div className="btn">View</div>
+              </a>
               <a href="https://www.facebook.com/jayvascript" target="_blank" rel="noreferrer">
                 <div className="btn">Contact</div>
               </a>
@@ -144,19 +177,26 @@ function App() {
 
       {/* CONTACT SECTION */}
       <section className="contact" id="contact">
-        <div className="input-box">
-          <h2 className="section-title">Contact Me</h2>
+       <form className="input-box" onSubmit={handleSubmit}>
+       <h2 className="section-title">Contact Me</h2>
 
-          <div className="input">
-            <input type="text" placeholder="example@gmail.com" />
-            <i className="fa-regular fa-envelope"></i>
-          </div>
+    <div className="input">
+      <input
+        type="email"
+        placeholder="example@gmail.com"
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        required
+      />
+      <i className="fa-regular fa-envelope"></i>
+    </div>
 
-          <a href="/submit.html" target="_blank" rel="noreferrer">
-            <div className="btn">Submit</div>
-          </a>
-        </div>
-      </section>
+      
+
+    <button type="submit" className="btn">Submit</button>
+    {status && <p className="form-status">{status}</p>}
+    </form>
+    </section>
 3
       {/* FOOTER */}
       <footer>

@@ -9,10 +9,10 @@
 }
 
 body{
-    background-image: url("pexels-codioful-7134982.jpg");
+    background-image: url("/pexels-codioful-7134982.jpg");
     background-size: cover;
     background-position: center;
-    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 /* HEADER CODE*/
@@ -293,24 +293,27 @@ section{
     gap: 2rem;
     margin-top: 5rem;
 }
-.input-box input{
-    border-radius: 3rem;
-    border: 2px solid black;
-    padding: 2rem 8rem;
-    font-size: 3rem;
-}
-.input-box input::placeholder{
-    font-size: 3rem;
-}
 .input{
     position: relative;
+    width: 100%;
+    max-width: 700px;
+}
+.input-box input{
+    width: 100%;
+    border-radius: 3rem;
+    border: 2px solid black;
+    padding: 1.2rem 2rem 1.2rem 5rem;
+    font-size: 1.5rem;
+}
+.input-box input::placeholder{
+    font-size: 1.3rem;
 }
 .input i{
     position: absolute;
-    font-size: 4rem;
+    font-size: 2rem;
     top: 50%;
-    left: 10px;
-    transform: translate(50%,-50%);
+    left: 1.5rem;
+    transform: translateY(-50%);
 }
 
 /* FOOTER CODE */
@@ -337,7 +340,7 @@ footer ul li a{
 }
 
 .copyright{
-    font-size: 300;
+    font-weight: 300;
     margin-top: 2rem;
 }
 
